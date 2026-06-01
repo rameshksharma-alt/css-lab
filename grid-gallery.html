@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Grid Gallery · CSS Lab</title>
+<style>
+  :root { --gap: 12px; --radius: 12px; color-scheme: light dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: clamp(1rem, 3vw, 2.5rem);
+    font-family: system-ui, sans-serif;
+    background: #fafafa; color: #16181d;
+  }
+  @media (prefers-color-scheme: dark) { body { background:#0e0f13; color:#e9eaee; } }
+  a.back { color: inherit; opacity:.6; text-decoration:none; font-size:.85rem; }
+  a.back:hover { opacity:1; }
+  h1 { font-size: clamp(1.5rem, 4vw, 2.2rem); margin:.6rem 0 .2rem; }
+  p.lede { opacity:.7; max-width:60ch; margin:0 0 1.5rem; }
+
+  /* The experiment: a dense auto-flow grid of varied tile sizes. */
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    grid-auto-rows: 140px;
+    grid-auto-flow: dense;      /* backfill gaps with smaller tiles */
+    gap: var(--gap);
+  }
+  .tile {
+    border-radius: var(--radius);
+    background: linear-gradient(135deg, var(--a), var(--b));
+    display: grid; place-items: center;
+    color: #fff; font-weight: 600; font-size: .85rem;
+    box-shadow: 0 6px 18px -10px rgba(0,0,0,.5);
+    transition: transform .2s ease;
+  }
+  .tile:hover { transform: scale(1.03); }
+  .w2 { grid-column: span 2; }
+  .h2 { grid-row: span 2; }
+  .big { grid-column: span 2; grid-row: span 2; }
+</style>
+</head>
+<body>
+  <a class="back" href="index.html">&larr; CSS Lab</a>
+  <h1>Grid Gallery</h1>
+  <p class="lede">A responsive gallery using <code>grid-auto-flow: dense</code>. Tiles of different
+  spans are packed automatically, with smaller tiles backfilling gaps left by larger ones. Resize
+  the window to watch the layout reflow.</p>
+
+  <div class="gallery" id="g"></div>
+
+  <script>
+    // Generate tiles with a deterministic mix of sizes and hues.
+    const sizes = ['', 'w2', 'h2', '', 'big', '', 'w2', '', 'h2', '', '', 'w2', '', 'big', '', '', 'h2', ''];
+    const g = document.getElementById('g');
+    sizes.forEach((cls, i) => {
+      const t = document.createElement('div');
+      t.className = 'tile ' + cls;
+      const hue = (i * 37) % 360;
+      t.style.setProperty('--a', `hsl(${hue} 70% 55%)`);
+      t.style.setProperty('--b', `hsl(${(hue + 40) % 360} 70% 45%)`);
+      t.textContent = (i + 1);
+      g.appendChild(t);
+    });
+  </script>
+</body>
+</html>

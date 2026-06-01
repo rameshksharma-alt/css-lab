@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>CSS Lab</title>
+<style>
+  :root {
+    --bg: #0f1220;
+    --panel: #171b2e;
+    --ink: #e8eaf2;
+    --muted: #9aa0b5;
+    --accent: #6ea8fe;
+    --radius: 14px;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: radial-gradient(1200px 600px at 70% -10%, #1d2340 0%, var(--bg) 60%);
+    color: var(--ink);
+    min-height: 100vh;
+    line-height: 1.5;
+  }
+  header {
+    max-width: 880px;
+    margin-inline: auto;
+    padding: clamp(2.5rem, 6vw, 5rem) 1.25rem 1.5rem;
+  }
+  h1 { font-size: clamp(2rem, 5vw, 3rem); margin: 0 0 .4rem; letter-spacing: -0.02em; }
+  .sub { color: var(--muted); max-width: 56ch; margin: 0; }
+  main {
+    max-width: 880px;
+    margin-inline: auto;
+    padding: 1.5rem 1.25rem 4rem;
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  }
+  a.card {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    background: var(--panel);
+    border: 1px solid #242a44;
+    border-radius: var(--radius);
+    padding: 1.1rem 1.2rem;
+    transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+  }
+  a.card:hover, a.card:focus-visible {
+    transform: translateY(-3px);
+    border-color: var(--accent);
+    box-shadow: 0 10px 30px -12px rgba(110,168,254,.5);
+    outline: none;
+  }
+  .tag {
+    display: inline-block;
+    font-size: .72rem;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: .5rem;
+  }
+  .card h2 { font-size: 1.05rem; margin: 0 0 .3rem; }
+  .card p { margin: 0; color: var(--muted); font-size: .9rem; }
+  footer { max-width: 880px; margin-inline: auto; padding: 0 1.25rem 3rem; color: var(--muted); font-size: .85rem; }
+</style>
+</head>
+<body>
+  <header>
+    <h1>CSS Lab</h1>
+    <p class="sub">A small collection of self-contained front-end experiments. No build step — each demo is one HTML file. Click through to explore.</p>
+  </header>
+  <main>
+    <a class="card" href="grid-gallery.html">
+      <span class="tag">Layout</span>
+      <h2>Grid Gallery</h2>
+      <p>Auto-placement, dense packing, and aspect-ratio tiles with CSS Grid.</p>
+    </a>
+    <a class="card" href="container-queries.html">
+      <span class="tag">Responsive</span>
+      <h2>Container Queries</h2>
+      <p>A card that restyles itself based on its container, not the viewport.</p>
+    </a>
+    <a class="card" href="motion.html">
+      <span class="tag">Motion</span>
+      <h2>Staggered Motion</h2>
+      <p>Entrance animations with a tasteful <code>prefers-reduced-motion</code> fallback.</p>
+    </a>
+    <a class="card" href="fluid-type.html">
+      <span class="tag">Typography</span>
+      <h2>Fluid Type</h2>
+      <p>Type that scales smoothly with the viewport using <code>clamp()</code>.</p>
+    </a>
+    <a class="card" href="signal-visualizer.html">
+      <span class="tag">Canvas · JS</span>
+      <h2>Signal Visualizer</h2>
+      <p>An animated waveform drawn on Canvas with vanilla JavaScript.</p>
+    </a>
+  </main>
+  <footer>Built as a portfolio of experiments. MIT licensed.</footer>
+</body>
+</html>

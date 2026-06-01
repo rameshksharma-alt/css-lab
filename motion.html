@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Staggered Motion · CSS Lab</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin:0; padding: clamp(1rem,3vw,2.5rem);
+    font-family: system-ui, sans-serif; background:#0f1117; color:#e9eaee;
+    min-height:100vh;
+  }
+  a.back { color:inherit; opacity:.6; text-decoration:none; font-size:.85rem; }
+  a.back:hover{opacity:1;}
+  h1 { font-size: clamp(1.5rem,4vw,2.2rem); margin:.6rem 0 .2rem; }
+  p.lede { opacity:.7; max-width:60ch; }
+  button {
+    margin: 1.2rem 0 2rem; font: inherit; cursor:pointer;
+    background:#6ea8fe; color:#0b0d12; border:0; padding:.6rem 1.1rem; border-radius:10px;
+    font-weight:600;
+  }
+  button:focus-visible { outline:3px solid #fff6; outline-offset:2px; }
+
+  .row { display:grid; gap:14px; grid-template-columns: repeat(auto-fit, minmax(110px,1fr)); }
+  .box {
+    height:110px; border-radius:14px;
+    background: linear-gradient(135deg,#8b5cf6,#6ea8fe);
+    display:grid; place-items:center; font-weight:700; color:#fff;
+
+    /* start hidden + shifted; the .play class animates them in, staggered. */
+    opacity:0; transform: translateY(18px) scale(.96);
+  }
+  .play .box {
+    animation: rise .55s cubic-bezier(.2,.7,.2,1) forwards;
+    animation-delay: calc(var(--i) * 80ms);
+  }
+  @keyframes rise {
+    to { opacity:1; transform: none; }
+  }
+
+  /* Respect users who prefer reduced motion: show instantly, no transform. */
+  @media (prefers-reduced-motion: reduce) {
+    .box { opacity:1; transform:none; }
+    .play .box { animation: none; }
+  }
+  .note { opacity:.55; font-size:.82rem; margin-top:1.5rem; }
+</style>
+</head>
+<body>
+  <a class="back" href="index.html">&larr; CSS Lab</a>
+  <h1>Staggered Motion</h1>
+  <p class="lede">Boxes animate in one after another using a single keyframe and a per-item
+  <code>animation-delay</code> driven by a CSS custom property. If your OS is set to reduce
+  motion, they appear instantly instead.</p>
+
+  <button id="replay" aria-label="Replay animation">Replay</button>
+
+  <div class="row" id="row"></div>
+  <p class="note">Tip: enable "Reduce motion" in your OS settings and replay to see the accessible fallback.</p>
+
+  <script>
+    const row = document.getElementById('row');
+    const labels = ['A','B','C','D','E','F'];
+    labels.forEach((l, i) => {
+      const b = document.createElement('div');
+      b.className = 'box';
+      b.style.setProperty('--i', i);
+      b.textContent = l;
+      row.appendChild(b);
+    });
+    const play = () => {
+      row.classList.remove('play');
+      void row.offsetWidth;        // force reflow so the animation restarts
+      row.classList.add('play');
+    };
+    document.getElementById('replay').addEventListener('click', play);
+    play();
+  </script>
+</body>
+</html>

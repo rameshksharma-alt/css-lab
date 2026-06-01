@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Fluid Type · CSS Lab</title>
+<style>
+  :root {
+    /* Fluid type scale built with clamp(min, preferred, max).
+       Preferred value mixes a rem base with a vw term so it scales with the viewport. */
+    --step--1: clamp(0.83rem, 0.78rem + 0.25vw, 0.95rem);
+    --step-0:  clamp(1.00rem, 0.92rem + 0.40vw, 1.20rem);
+    --step-1:  clamp(1.20rem, 1.05rem + 0.75vw, 1.60rem);
+    --step-2:  clamp(1.44rem, 1.20rem + 1.20vw, 2.20rem);
+    --step-3:  clamp(1.73rem, 1.35rem + 1.90vw, 3.05rem);
+    --step-4:  clamp(2.07rem, 1.50rem + 2.85vw, 4.20rem);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin:0; padding: clamp(1rem,3vw,3rem);
+    font-family: Georgia, "Times New Roman", serif;
+    background:#fffdf7; color:#22201b; line-height:1.4;
+  }
+  a.back { color:inherit; opacity:.6; text-decoration:none; font-size:.85rem; font-family: system-ui, sans-serif; }
+  a.back:hover{opacity:1;}
+  .wrap { max-width: 70ch; margin-inline:auto; }
+  .display { font-size: var(--step-4); line-height:1.05; letter-spacing:-0.02em; margin:.6rem 0 .2rem; }
+  h2 { font-size: var(--step-2); margin: 1.6rem 0 .4rem; }
+  p  { font-size: var(--step-0); margin:.6rem 0; }
+  .small { font-size: var(--step--1); color:#6b6557; font-family: system-ui, sans-serif; }
+  .scale { font-family: system-ui, sans-serif; margin-top:2rem; border-top:1px solid #eadfca; padding-top:1rem; }
+  .scale div { margin:.25rem 0; }
+  .hint { font-family: system-ui, sans-serif; font-size:.85rem; color:#8a8270; }
+</style>
+</head>
+<body>
+  <a class="back" href="index.html">&larr; CSS Lab</a>
+  <div class="wrap">
+    <p class="hint">Resize the window — every size below scales smoothly, with no breakpoints.</p>
+    <p class="display">Typography that breathes</p>
+    <p class="small">A fluid type scale with clamp()</p>
+
+    <h2>Why fluid type</h2>
+    <p>Fixed font sizes force you to choose a handful of breakpoints and jump between them. A fluid
+    scale interpolates between a minimum and maximum size based on the viewport, so text feels right
+    at every width — phone, tablet, or a wide desktop — without a single media query.</p>
+
+    <h2>How it works</h2>
+    <p>Each step is a <code>clamp(min, preferred, max)</code> where the preferred value combines a
+    <code>rem</code> base with a <code>vw</code> term. The <code>rem</code> keeps it sane when users
+    zoom; the <code>vw</code> lets it grow with the screen; the clamp bounds it on both ends.</p>
+
+    <div class="scale">
+      <div style="font-size:var(--step-4)">Step 4</div>
+      <div style="font-size:var(--step-3)">Step 3</div>
+      <div style="font-size:var(--step-2)">Step 2</div>
+      <div style="font-size:var(--step-1)">Step 1</div>
+      <div style="font-size:var(--step-0)">Step 0 (body)</div>
+      <div style="font-size:var(--step--1)">Step -1</div>
+    </div>
+  </div>
+</body>
+</html>
